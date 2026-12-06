@@ -2,6 +2,9 @@
 name = "hls-ij-proxy"
 version = "0.1.0"
 edition = "2024"
+description = "LSP relay that makes IntelliJ work with haskell-language-server"
+license = "MIT"
+repository = "https://github.com/dervism/hls-ij-proxy"
 
 [dependencies]
 serde_json = "1"
