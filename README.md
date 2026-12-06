@@ -24,7 +24,7 @@ To check that HLS can load your project, run it from the project folder on your 
 brew install dervism/tap/hls-ij-proxy
 ```
 
-This installs the proxy as `$(brew --prefix)/bin/hls-ij-proxy`, which is `/opt/homebrew/bin/hls-ij-proxy` on Apple silicon. It doesn't install GHC, cabal or HLS; install those as described above. `brew upgrade hls-ij-proxy` updates it later.
+Homebrew downloads a ready-built binary where it has one, and otherwise builds the proxy from source with its own Rust. It doesn't install GHC, cabal or HLS; install those as described above. `brew upgrade hls-ij-proxy` updates the proxy later, and `brew uninstall hls-ij-proxy` removes it.
 
 ### From source
 
@@ -39,10 +39,27 @@ cp target/release/hls-ij-proxy ~/.local/bin/
 
 In IntelliJ, open Settings → Languages & Frameworks → Language Servers, add a server, and set:
 
-- Executable path: the full path to `hls-ij-proxy`
+- Executable path: the full path to `hls-ij-proxy`, from the table below
 - Arguments: `--lsp`
 - File name patterns: `*.hs`, `*.lhs`, `*.cabal`, plus `hie.yaml` and `cabal.project.*` if you like
 
 ![IntelliJ Language Servers settings](docs/intellij-settings.png)
+
+The executable path depends on how you installed the proxy:
+
+| Installed with | Executable path |
+| --- | --- |
+| Homebrew on an Apple silicon Mac | `/opt/homebrew/bin/hls-ij-proxy` |
+| Homebrew on an Intel Mac | `/usr/local/bin/hls-ij-proxy` |
+| Homebrew on Linux | `/home/linuxbrew/.linuxbrew/bin/hls-ij-proxy` |
+| From source, as above | `~/.local/bin/hls-ij-proxy` written out in full, such as `/Users/you/.local/bin/hls-ij-proxy` |
+
+The Homebrew paths are `$(brew --prefix)/bin/hls-ij-proxy`, so this prints the one for your machine:
+
+```sh
+echo "$(brew --prefix)/bin/hls-ij-proxy"
+```
+
+Use that path, not the one under `$(brew --prefix)/Cellar`. The `Cellar` path has the version number in it, so it stops working after `brew upgrade`, while the `bin` path always points to the installed version.
 
 The proxy starts `haskell-language-server-wrapper` from your `PATH`. IntelliJ on macOS loads your login shell environment, so if the wrapper runs in your terminal, it will run here too.
